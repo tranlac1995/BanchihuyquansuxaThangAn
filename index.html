@@ -4338,8 +4338,10 @@ function toggleMusic(){
 
 music.addEventListener('error',()=>{
     musicButton.textContent='❌ Không tìm thấy nhạc';
-});/* ==============================
-   CÀI ĐẶT PWA
+});
+	
+/* ==============================
+   CÀI ĐẶT PWA - MÁY TÍNH VÀ ĐIỆN THOẠI
 ============================== */
 
 let deferredPrompt = null;
@@ -4354,23 +4356,34 @@ function isInstalled(){
 }
 
 function isIOS(){
-    return /iphone|ipad|ipod/i.test(navigator.userAgent);
+    return /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+           (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 }
 
-if(isInstalled()){
-    installBtn.style.display='none';
-    appStatus.textContent='Ứng dụng đang chạy ở chế độ đã cài đặt.';
-}else if(isIOS()){
-    installBtn.style.display='inline-block';
-    appStatus.textContent='Có thể cài ứng dụng bằng Safari.';
+// Kiểm tra trạng thái ứng dụng
+function updateInstallButton(){
+
+    if(isInstalled()){
+        installBtn.style.display = 'none';
+        return;
+    }
+
+    // Hiện nút trên điện thoại để người dùng có thể cài thủ công
+    installBtn.style.display = 'inline-block';
 }
 
+updateInstallButton();
+
+// Nhận yêu cầu cài đặt từ Chrome, Edge và trình duyệt hỗ trợ
 window.addEventListener('beforeinstallprompt',function(e){
+
     e.preventDefault();
-    deferredPrompt=e;
-    installBtn.style.display='inline-block';
+    deferredPrompt = e;
+
+    updateInstallButton();
 });
 
+// Xử lý khi nhấn nút cài đặt
 async function installApp(){
 
     if(isInstalled()){
@@ -4378,45 +4391,63 @@ async function installApp(){
         return;
     }
 
+    // iPhone và iPad
     if(isIOS()){
         alert(
-            'CÀI ĐẶT TRÊN IPHONE/IPAD:\n\n'+
-            '1. Mở trang bằng Safari.\n'+
-            '2. Nhấn nút Chia sẻ.\n'+
-            '3. Chọn Thêm vào MH chính.\n'+
+            'CÀI ĐẶT TRÊN IPHONE/IPAD:\n\n' +
+            '1. Mở trang bằng Safari.\n' +
+            '2. Nhấn nút Chia sẻ.\n' +
+            '3. Chọn Thêm vào Màn hình chính.\n' +
             '4. Nhấn Thêm.'
         );
         return;
     }
 
+    // Trình duyệt có hỗ trợ cài đặt trực tiếp
     if(deferredPrompt){
+
         deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt=null;
-        installBtn.style.display='none';
+
+        const result = await deferredPrompt.userChoice;
+
+        if(result.outcome === 'accepted'){
+            installBtn.style.display = 'none';
+        }
+
+        deferredPrompt = null;
         return;
     }
 
-    alert('Hãy mở menu trình duyệt và chọn Cài đặt ứng dụng nếu được hỗ trợ.');
+    // Trường hợp điện thoại không phát sự kiện cài đặt
+    alert(
+        'HƯỚNG DẪN CÀI ĐẶT ỨNG DỤNG:\n\n' +
+        '1. Nhấn dấu ba chấm ở góc trình duyệt.\n' +
+        '2. Chọn Cài đặt ứng dụng hoặc Thêm vào màn hình chính.\n' +
+        '3. Xác nhận Cài đặt hoặc Thêm.\n\n' +
+        'Nếu không thấy lựa chọn này, hãy mở trang bằng Chrome hoặc Safari.'
+    );
 }
 
+// Khi cài đặt thành công
 window.addEventListener('appinstalled',function(){
-    installBtn.style.display='none';
-    appStatus.textContent='Đã cài đặt ứng dụng thành công.';
-    deferredPrompt=null;
+
+    installBtn.style.display = 'none';
+    appStatus.textContent = 'Đã cài đặt ứng dụng thành công.';
+
+    deferredPrompt = null;
 });
 
-/* ĐĂNG KÝ SERVICE WORKER */
-
+// Đăng ký Service Worker
 if('serviceWorker' in navigator){
+
     window.addEventListener('load',function(){
+
         navigator.serviceWorker.register('./sw.js')
-        .catch(error=>console.error('Lỗi Service Worker:',error));
+        .catch(error => console.error('Lỗi Service Worker:',error));
+
     });
 }
-
-
-/* ==============================
+	/* ==============================
    LÀM MỚI TOÀN BỘ DỮ LIỆU
 ============================== */
 

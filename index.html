@@ -3518,6 +3518,92 @@ aside.sidebar nav.topnav a b {
         margin-top:-60px!important;
     }
 
+}/* =========================================
+   ĐIỆN THOẠI: ĐƯA NGÀY GIỜ VÀ ĐĂNG NHẬP
+   LÊN GÓC PHẢI PHÍA TRÊN BANNER
+========================================= */
+@media screen and (max-width:700px){
+
+    .site-hero{
+        position:absolute !important;
+        top:0 !important;
+        right:0 !important;
+        left:auto !important;
+        width:auto !important;
+        min-height:0 !important;
+        height:auto !important;
+        padding:5px 8px !important;
+        margin:0 !important;
+        background:transparent !important;
+        border:0 !important;
+        box-shadow:none !important;
+        z-index:9999 !important;
+        display:block !important;
+    }
+
+    .topbar-brand,
+    .brand-copy,
+    .brand-motto,
+    .home-actions{
+        display:none !important;
+    }
+
+    .topbar-tools{
+        display:block !important;
+        width:auto !important;
+        margin:0 !important;
+        padding:0 !important;
+    }
+
+    .topbar-tools .hero-user{
+        display:flex !important;
+        align-items:center !important;
+        justify-content:flex-end !important;
+        flex-wrap:nowrap !important;
+        gap:5px !important;
+        margin:0 !important;
+        padding:0 !important;
+        font-size:10px !important;
+        color:#fff !important;
+        white-space:nowrap !important;
+        background:transparent !important;
+    }
+
+    .topbar-tools #datetime{
+        display:inline-block !important;
+        font-size:10px !important;
+        font-weight:800 !important;
+        color:#fff !important;
+        white-space:nowrap !important;
+        text-shadow:0 1px 4px #000, 0 0 5px #000 !important;
+    }
+
+    .topbar-tools .hero-user a{
+        display:inline-flex !important;
+        align-items:center !important;
+        gap:4px !important;
+        font-size:10px !important;
+        color:#ffdf75 !important;
+        white-space:nowrap !important;
+        text-shadow:0 1px 4px #000, 0 0 5px #000 !important;
+    }
+
+    .topbar-tools .hero-user img{
+        width:17px !important;
+        height:17px !important;
+    }
+
+    .hero-banner{
+        position:relative !important;
+        margin-top:0 !important;
+    }
+}
+
+@media screen and (max-width:420px){
+    .topbar-tools #datetime,
+    .topbar-tools .hero-user a{
+        font-size:9px !important;
+    }
 }</style></style>
 </head>
 
